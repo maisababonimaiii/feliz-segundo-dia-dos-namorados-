@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>12/06/2025 💌</title>
+  <style>
+    /* Aqui ficariam todos os estilos originais da primeira versão */
+  </style>
+</head>
+<body>
+  <main class="card">
+    <h1>12/06/2025 💌</h1>
+    <p class="lead">Um presentinho na sua linguagem favorita: a carta só abre quando a senha correta for inserida! Dica: é algo que somos muito!.</p>
+
+    <div class="envelope" id="envelope">
+      <div class="base"></div>
+      <div class="flap"></div>
+    </div>
+
+    <div style="text-align:center; margin-top: 10px;">
+      <input type="password" id="senha" placeholder="Digite a senha" style="padding:8px; border-radius:8px; border:1px solid #ccc;">
+      <button class="btn" id="openBtn">Abrir carta</button>
+    </div>
+
+    <section class="letter" id="letter">
+      <article style="margin-top:12px">
+        <p>Amor,</p>
+        <p>
+          Se você está lendo isto, significa que com a ajudinha do chatgpt, eu consegui fazer uma 
+          cartinha especial pra você nesse dias dos namorados. Espero que você goste <3.
+        </p>
+        <p>
+          Que esta carta seja um checkpoint de tudo o que já vivemos e um
+          <em>feature request</em> para tudo o que ainda vamos criar. Te amo!
+        </p>
+        <p>— Maisa <3</p>
+      </article>
+    </section>
+
+    <footer>
+      Feito com ❤ e um pouquinho de JavaScript.
+    </footer>
+  </main>
+
+  <div class="confetti" id="confetti" aria-hidden="true"></div>
+
+  <script>
+    const senhaCorreta = "conectados";
+
+    const openBtn = document.getElementById('openBtn');
+    const letter = document.getElementById('letter');
+    const envelope = document.getElementById('envelope');
+    const senhaInput = document.getElementById('senha');
+
+    function soltarConfete() {
+      const area = document.getElementById('confetti');
+      area.innerHTML = '';
+      const simbolos = ['🎉','✨','💖','💘','💝','💞','🌸','⭐'];
+      const n = 80;
+      for (let i=0;i<n;i++) {
+        const sp = document.createElement('span');
+        sp.textContent = simbolos[Math.floor(Math.random()*simbolos.length)];
+        sp.style.left = Math.random()*100 + 'vw';
+        sp.style.animationDuration = (6 + Math.random()*5) + 's';
+        sp.style.fontSize = (12 + Math.random()*18) + 'px';
+        area.appendChild(sp);
+      }
+      setTimeout(()=> area.innerHTML = '', 12000);
+    }
+
+    function abrirCarta() {
+      if (senhaInput.value !== senhaCorreta) {
+        alert('Senha incorreta!');
+        return;
+      }
+      envelope.classList.add('open');
+      letter.classList.add('show');
+      soltarConfete();
+    }
+
+    openBtn.addEventListener('click', abrirCarta);
+  </script>
+</body>
+</html>
